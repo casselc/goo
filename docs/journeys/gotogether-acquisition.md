@@ -27,9 +27,10 @@ Find value and selected detail. Returning or receiving HTTP 200 cannot itself
 manufacture an adoption observation. The navigation epoch changes before the
 pending-departure adversary. Final display is observed again even when unchanged.
 
-A `drained` marker is written only after the source meter, browser response-body
+A native `settled` record is written only after the source meter, browser response-body
 observers and adapter body readers have drained and every recorded invocation
-has a completion. Closing the file does not establish settlement. Cancellation
+has a completion. The upstream adapter drains its owned body-reader tasks before
+recording settlement. Closing the file does not establish settlement. Cancellation
 may complete with code 0; an unanswered invocation blocks settlement.
 
 Artifacts live in `artifacts/first-use439/<token>/`: `report.json` retains the
@@ -68,3 +69,10 @@ both completed. One cold replay of the same 23 protocol records measured
 compiled positive also passed with Node and Quint absent from PATH. These
 single-run figures do not establish a benchmark or justify replacing the native
 gate. See VALIDATION.md and the acceptance review for controls and limitations.
+
+The current [toolkit migration](../GOTOGETHER_220_FOLLOWUP.md) also checks
+compiled `Possible`/`Refutes` claims without Node/Quint, with unperformed Quint
+witness replay reported as **not done**. Exact receipt comparisons read the DOM's
+native `<time datetime>` value, while operators see compact UTC text. Paging
+checks distinguish loaded points from local Find matches. The frozen CW1 fixture
+retains its original protocol and bridge as immutable replay provenance.

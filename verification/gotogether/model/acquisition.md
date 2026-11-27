@@ -30,6 +30,17 @@ flowchart LR
   Final --> Drain[Owned collectors drained]
 ```
 
+## Bounded claims
+
+Claim: Accepted retained observations preserve the acquired view's ownership and
+local inspection state in this model. (prop: retainedOwnership)
+
+Claim: Completion requires the modeled final visible observation; an unfinished
+prefix is not a finished journey. (prop: journeyFinished)
+
+These citations describe the bounded model, not proof of telemetry completeness
+or an assertion that an arbitrary production run conforms.
+
 ## Executable contract
 
 ```quint

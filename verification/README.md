@@ -3535,6 +3535,9 @@ remain unchanged. Quint is upgraded to 0.33.1. Run `npm run test:gotogether-cont
 for the CI controls and, with a compiled generic binary and the existing telemetry
 lab, `GOO_GENERIC_BINARY=/absolute/path/to/goo npm run test:gotogether-shadow`.
 The existing native gate remains authoritative; the shadow is a separate check.
+The [current #220 migration](../docs/GOTOGETHER_220_FOLLOWUP.md) pins `40b7a6c`,
+uses native settlement, gzip compiled models, doctor and checked matrices, and
+exercises tool-free model claims with explicit unavailable-replay diagnostics.
 
 ### Compact pool view (journey198)
 

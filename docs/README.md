@@ -52,6 +52,7 @@ This index separates using Goo, extending it, and the development record.
 - [Contextual guidance](CONTEXTUAL_GUIDANCE.md): persistent facts, on-demand Help and a manual first-investigation guide ([journey](journeys/contextual-guidance.md)).
 - [Shared UI components](UI_COMPONENTS.md): supplied-data display contracts.
 - [Contributing](../CONTRIBUTING.md): builds, tests and documentation conventions.
+- [Gotogether #220 migration](GOTOGETHER_220_FOLLOWUP.md): current pin, native settlement and tool-free replay/claims checks.
 - [Gotogether shadow pilot](GOTOGETHER_ACQUISITION_PILOT.md): pinned browser/model checks, completion controls and compiled replay.
 - [Paired-filter design matrix](../verification/gotogether/design/paired-filters.md): checked alternatives for independent lane filters under one shared scope; implementation remains planned.
 - [Ideal contract workflow](GOTOGETHER_IDEAL_WORKFLOW.md): design exercise spanning authoring, refactoring and operation.

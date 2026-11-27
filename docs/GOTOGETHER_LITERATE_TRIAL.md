@@ -1,10 +1,14 @@
 # Gotogether literate acquisition contract
 
 Goo's isolated verification module now pins gotogether
-`d4c558eec9b71d4f3b544a8fa519ffb317fdeb75`. The acquisition binding names
+`40b7a6c69adea43fd3ed1f5986e4cc7ce7dd14ee`. The acquisition binding names
 [the authored Markdown contract](../verification/gotogether/model/acquisition.md).
 Upstream generates its sibling `.qnt`, including document hash and line map.
 The model body is unchanged; Goo has no private tangler.
+
+The [issue #220 follow-up](GOTOGETHER_220_FOLLOWUP.md) covers native settlement,
+gzip artifacts, tool-free claims/doctor, the checked matrix and claim citations.
+The original acceptance record below is historical where explicitly noted.
 
 ## Workflow
 
@@ -48,7 +52,9 @@ reviewing that basis rather than silently rewriting capture provenance.
   the shadow: 24 source SQL assertions, nine separate actor SQL calls, runtime
   and owned-database cleanup. Static fixture replay does not rerun that gate.
 - Compiled positive replay runs without Node/Quint on PATH. The explicit drain
-  bridge remains; EOF, browser closure and telemetry completeness are distinct.
+  bridge was used in that original run. The current live driver records native
+  settlement; only frozen CW1 replay retains the old marker translation. EOF,
+  browser closure and telemetry completeness remain distinct.
 
 Independent review confirmed unchanged model semantics, isolated dependencies,
 intact frozen provenance and no weakening of the native gate. No product UI or

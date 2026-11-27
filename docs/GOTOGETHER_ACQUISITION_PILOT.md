@@ -6,12 +6,16 @@ It runs the existing independent source/native gate first, then a separate
 pinned gotogether consumer. Product code and the normal verification module's
 quintgo/Hegel dependencies are unchanged.
 
+The [current #220 migration](GOTOGETHER_220_FOLLOWUP.md) pins `40b7a6c`, uses
+native request-log settlement and exercises compiled model claims without Node
+or Quint. The original recorded pilot measurements below remain historical.
+
 ## What is adopted
 
 - Quint is pinned at **0.33.1** in `package.json` and its lockfile. Existing
   lifecycle model-driven and observed-trace checks pass with the upgraded CLI.
 - `verification/gotogether` is a separate Go 1.27.3 module pinned to upstream
-  `d4c558eec9b71d4f3b544a8fa519ffb317fdeb75`, with no local upstream replacement.
+  `40b7a6c69adea43fd3ed1f5986e4cc7ce7dd14ee`, with no local upstream replacement.
   The [literate-contract adoption](GOTOGETHER_LITERATE_TRIAL.md) uses Markdown
   as the model source and a pinned Go tool for generation/drift checks.
 - The Playwright adapter is vendored unchanged with its MIT license, exact commit
@@ -75,8 +79,8 @@ test cover our report. All 37 reported PR checks were successful when reviewed.
 The current pin includes this fix and passes TypeScript `Refutes` witness replay.
 
 The external-driver reference now explains intern scopes and empty values,
-Bombadil's unchanged-return epoch recipe, and the drain/settle bridge. A request-log
-settle event (O1) and a compact completion-controls example (O2) remain planned.
+Bombadil's unchanged-return epoch recipe, and the drain/settle bridge. At that review, a request-log
+settle event (O1) remained planned. O1 is now adopted in the current migration.
 
 The [second response](https://github.com/chucklehead-dev/gotogether/issues/220#issuecomment-6885341673)
 proposes the broader contract workflow in [PR #223](https://github.com/chucklehead-dev/gotogether/pull/223),

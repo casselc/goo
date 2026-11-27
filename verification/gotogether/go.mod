@@ -2,7 +2,7 @@ module goo.local/verification/gotogether
 
 go 1.27.3
 
-require github.com/chucklehead-dev/gotogether v0.0.0-20261115031336-d4c558eec9b7
+require github.com/chucklehead-dev/gotogether v0.0.0-20261127031729-40b7a6c69ade
 
 require (
 	github.com/cespare/xxhash/v2 v2.3.0 // indirect

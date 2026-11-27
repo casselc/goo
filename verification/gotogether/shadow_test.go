@@ -59,6 +59,9 @@ func compile(t *testing.T, b string) string {
 	}
 	return p
 }
+
+//quint:checks acquisition.retainedOwnership
+//quint:checks acquisition.journeyFinished
 func TestRecordedJourney(t *testing.T) {
 	p := os.Getenv("GOO_GOTOGETHER_REQUESTS")
 	if p == "" {
@@ -90,11 +93,37 @@ func TestRecordedJourney(t *testing.T) {
 		start := time.Now()
 		native := qtest.Validate(t, b, steps)
 		native.Expect(t, qtest.Finishes(), Scenario())
-		t.Logf("same request log: source cold wall=%s compiled cold wall=%s records=%d; Node/Quint absent from PATH; existing native admission gate remains authoritative", sourceElapsed, time.Since(start), len(l.Records))
+		compiledElapsed := time.Since(start)
+		qtest.Model(t, b).Expect(t, qtest.Possible(Scenario()), qtest.Refutes("retainedOwnership").InAtMost(1))
+		t.Logf("same request log: source cold wall=%s compiled cold wall=%s records=%d; Node/Quint absent from PATH; existing native admission gate remains authoritative", sourceElapsed, compiledElapsed, len(l.Records))
 	})
-	for _, mode := range []string{"unanswered-call", "missing-final-show", "stale-bank", "hidden-final"} {
+	for _, mode := range []string{"unanswered-call", "missing-final-show", "stale-bank", "hidden-final", "missing-settlement", "record-after-settlement"} {
 		t.Run(mode, func(t *testing.T) {
 			mutated := append([]qdriver.Record(nil), l.Records...)
+			if mode == "missing-settlement" {
+				for i := len(mutated) - 1; i >= 0; i-- {
+					if mutated[i].Event == qdriver.Settled || mutated[i].Action == "drained" {
+						mutated = append(mutated[:i], mutated[i+1:]...)
+						break
+					}
+				}
+			}
+			if mode == "record-after-settlement" {
+				// The frozen CW1 input used the old drain marker; exercise the
+				// native protocol here without changing that captured artifact.
+				last := len(mutated) - 1
+				if mutated[last].Action == "drained" {
+					mutated[last] = qdriver.Record{Event: qdriver.Settled, Time: mutated[last].Time, Ref: "owned collector drained"}
+				}
+				for i := last - 1; i >= 0; i-- {
+					if mutated[i].Action == "show" {
+						after := mutated[i]
+						after.Time = mutated[last].Time.Add(time.Millisecond)
+						mutated = append(mutated, after)
+						break
+					}
+				}
+			}
 			for i := len(mutated) - 1; i >= 0; i-- {
 				r := mutated[i]
 				if mode == "unanswered-call" && r.Event == qdriver.Response {
@@ -198,7 +227,7 @@ func assertControls(t *testing.T, b, artifact string, steps []qtrace.Step, mode 
 		if f.Verdict == validate.Pass {
 			t.Fatalf("%s %s passed", backend, mode)
 		}
-		expected := map[string]string{"unanswered-call": "pending calls", "missing-final-show": "eventual", "stale-bank": "retainedOwnership", "truncated-tail": "lost tail", "hidden-final": "retainedOwnership"}[mode]
+		expected := map[string]string{"unanswered-call": "pending calls", "missing-final-show": "eventual", "stale-bank": "retainedOwnership", "truncated-tail": "lost tail", "hidden-final": "retainedOwnership", "missing-settlement": "no settle", "record-after-settlement": "no settle"}[mode]
 		if !strings.Contains(f.Reason+f.Why, expected) {
 			t.Fatalf("%s %s unexpected failure: %+v", backend, mode, f)
 		}
@@ -229,7 +258,7 @@ func TestProtocolControls(t *testing.T) {
 		qdriver.Record{Event: qdriver.Request, Req: "2", Action: "read", Time: at.Add(20 * time.Millisecond), Args: map[string]any{"read": 2, "epoch": 0}},
 		qdriver.Record{Event: qdriver.Response, Req: "2", Time: at.Add(21 * time.Millisecond), Code: &failedCode},
 	)
-	records = append(records, qdriver.Record{Event: qdriver.Step, Action: "drained", Time: at.Add(time.Second)})
+	records = append(records, qdriver.Record{Event: qdriver.Settled, Time: at.Add(time.Second), Ref: "owned response collection drained"})
 	l, e := qdriver.New(qdriver.Header{Protocol: qdriver.Protocol, Recorder: "fixture", Actor: "acquisition"}, records)
 	if e != nil {
 		t.Fatal(e)

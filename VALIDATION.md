@@ -1,5 +1,49 @@
 # Validation record
 
+## Gotogether #220 consumer migration
+
+- Pinned the isolated verification module and unchanged vendored Playwright
+  request adapter to upstream `40b7a6c69adea43fd3ed1f5986e4cc7ce7dd14ee` after
+  inspecting its reported successful CI checks. No product dependency changed.
+- Regenerated both live `.model.json.gz` artifacts. They remain ignored build
+  products; generated literate `.qnt` sources stay checked in. Compiling twice
+  produced identical gzip bytes. Doctor reported the two live bindings current
+  without Node/Quint; frozen `testdata` was correctly excluded. Temp-copy doctor
+  controls reported current, stale and none as expected without those tools.
+- Native settlement replaces the live adapter's appended drain marker. Its
+  caller still establishes quiescence, and unanswered calls still refuse finish.
+  Frozen CW1 bytes/hashes are untouched; only that replay retains old marker
+  translation. Missing settlement and observations after settlement reject in
+  both source and compiled evaluators; EOF is not settlement.
+- Strict consumer gate passed **119.423s**, including the simplified upstream
+  `-check-matrix` workflow and prior model/source-map/partial-log controls. The
+  same design matrix also passed using compiled models alone, with Node/Quint
+  absent. The old private Markdown comparison and duplicate matrix execution
+  were removed. Claim lint passed; a typo control failed at the document line
+  with the intended suggested property. Final targeted lint control: **4.173s**.
+- Actual OTLP/ClickHouse/browser trial passed **1.3m**. Its unchanged independent
+  source/DOM gate passed **9.290s**, accounting for **24 source SQL calls** and
+  **9 separate actor SQL calls**. The new log has **23 records**, ending in native
+  `settled`; toolkit replay passed **29.180s** and Bombadil adapter validation
+  passed **0.030s**. Runtime and owned-database cleanup passed.
+- Final replay of that accepted real log passed **24.626s**, including
+  `Possible`/`Refutes` claims with Node/Quint absent from PATH. Both are decided
+  by the compiled evaluator; independent Quint witness replay and graph
+  cross-checks are explicitly **not done**, never reported as passed. Trace
+  replay timing is captured before the additional model-claim analysis.
+- Live execution exposed older paging-label and clock-extraction drift in the
+  journey. Updated its exact point/match labels and read the native `<time
+  datetime>` receipt instead of millisecond display text. The independent
+  nanosecond receipt equality and its seven rejecting controls were unchanged.
+  Lost temporary cache/artifact paths were restored and the existing stopped
+  source container restarted without deleting data. Browser frames refreshed.
+- Bounded prose claims now cite their model properties and checking tests.
+  Runtime-enforcement notes remain visible; no dummy application Go wrappers or
+  unsupported `-require cited` guarantee was introduced. Syntax/provenance hashes
+  and `git diff --check` passed. No broad product UI/Go suite was rerun for this
+  verification-only dependency/adapter change.
+- [Migration, commands and claim-lint assessment](docs/GOTOGETHER_220_FOLLOWUP.md).
+
 ## Shared HTTP route/method inspection — first replacement slice
 
 - The existing HTTP route widget now groups by route and method, reusing its

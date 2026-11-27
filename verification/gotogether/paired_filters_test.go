@@ -1,6 +1,7 @@
 package shadow
 
 import (
+	"bytes"
 	"context"
 	"os"
 	"os/exec"
@@ -25,41 +26,27 @@ func designContext(t *testing.T) context.Context {
 }
 
 func TestPairedFilterDesignMatrix(t *testing.T) {
-	// Check before Load/Matrix can regenerate the sibling model.
+	// Freshness must precede the CLI's model load. Its check replaces our private
+	// Markdown comparison and also verifies the matrix's stated expectations.
 	tangleCommand(t, 0, "-check", "design/paired-filters.md")
-	report, err := model.Matrix(designContext(t), pairedDesign, model.SimulateOptions{Graph: true, States: 10000})
+	const doc = "design/paired-filters.md"
+	before, err := os.ReadFile(doc)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if report.Code != 0 {
-		t.Fatalf("design matrix did not pass:\n%s", report.Text())
+	command := exec.CommandContext(designContext(t), "go", "tool", "gotogether", "simulate", "-binding", pairedDesign, "-matrix", "-graph", "-check-matrix", doc)
+	out, err := command.CombinedOutput()
+	if err != nil {
+		t.Fatalf("checked design table: %v: %s", err, out)
 	}
-	if len(report.Variants) != 5 || len(report.Rows) != 4 {
-		t.Fatalf("missing design coverage: %d variants, %d properties", len(report.Variants), len(report.Rows))
-	}
-	for _, row := range report.Rows {
-		for _, cell := range row.Cells {
-			if !cell.OK || (cell.Expect == "holds" && cell.Verdict != "holds") || (cell.Expect == "allows" && (cell.Verdict != "breaks" || cell.Steps < 1 || cell.Steps > 4)) {
-				t.Fatalf("unjudged, truncated or incorrect cell: %+v", cell)
-			}
-		}
-	}
-	raw, err := os.ReadFile("design/paired-filters.md")
+	after, err := os.ReadFile(doc)
 	if err != nil {
 		t.Fatal(err)
 	}
-	_, rest, ok := strings.Cut(string(raw), "<!-- gotogether:matrix -->")
-	if !ok {
-		t.Fatal("missing matrix start marker")
+	if !bytes.Equal(before, after) {
+		t.Fatal("checking the matrix rewrote the authored document")
 	}
-	table, _, ok := strings.Cut(rest, "<!-- /gotogether:matrix -->")
-	if !ok {
-		t.Fatal("missing matrix end marker")
-	}
-	if strings.TrimSpace(table) != strings.TrimSpace(report.Text()) {
-		t.Fatalf("design table stale; regenerate with the pinned simulate -matrix -write-matrix command\n%s", report.Text())
-	}
-	t.Log(report.Text())
+	t.Log(string(out))
 }
 
 func TestPairedFilterDesignRejectsCrossLaneEdit(t *testing.T) {

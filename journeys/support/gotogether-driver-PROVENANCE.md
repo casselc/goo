@@ -1,7 +1,7 @@
 The dependency-free `gotogether-driver-upstream.cjs` is an unmodified copy of
 `adapters/playwright/gotogether-requests.cjs` from gotogether commit
-`771dcce13fd24071d3ae2677c567540ad0ec79ff`.
+`40b7a6c69adea43fd3ed1f5986e4cc7ce7dd14ee`.
 
-SHA-256: `9ad557933497586c705b4412296dfe934aa06b360e32e42c1945284c6dc9b8c5`.
+SHA-256: `0401dd64570b3e8d6254e21cd328e4599f7262a4fdc966ab0da904569fd4fc63`.
 The accompanying `gotogether-driver-LICENSE` is upstream's MIT license.
 The Goo integration lives separately in `gotogether-driver.js`.
